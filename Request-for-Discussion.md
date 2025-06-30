@@ -2,9 +2,9 @@
 
 ## 1. Overview
 
-This RFD outlines the design and implementation of a simulated Ethernet communication system between a host and an embedded device using C++. The project is a software-only simulation that models Ethernet packet construction, parsing, transmission, and reception in a multi-threaded environment.
+This RFD outlines the design and implementation of a simulated Ethernet communication system between a host and an embedded device using C++. The project is a software-only simulation that models Ethernet packet construction, parsing, and transmission.
 
-The simulation centers around a host device sending commands over Ethernet to a simulated embedded device. In response to a lighthearted suggestion from Dirk, the simulation also includes a more complex use case: the embedded device will simulate capturing a video which will then be compressed using the H.264 codec, and finally sent back to the host over simulated Ethernet.
+The simulation centers around a host device sending commands over Ethernet to a simulated embedded device. The simulation also includes a more complex use case: the embedded device will simulate capturing a video which will then be compressed using the H.264 codec, and finally sent back to the host over simulated Ethernet.
 
 ---
 
