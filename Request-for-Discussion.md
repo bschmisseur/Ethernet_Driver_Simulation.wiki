@@ -6,8 +6,6 @@ This RFD outlines the design and implementation of a simulated Ethernet communic
 
 The simulation centers around a host device sending commands over Ethernet to a simulated embedded device. In response to a lighthearted suggestion from Dirk, the simulation also includes a more complex use case: the embedded device will simulate capturing a video which will then be compressed using the H.264 codec, and finally sent back to the host over simulated Ethernet.
 
-Threading is used throughout the application to enhance the simulation of an asynchronous environment — mimicking real-world behavior in embedded systems where packet transmission, reception, and device actions occur independently. Both the host and device communicate using a shared, custom protocol that defines how Ethernet frames are structured, validated, and processed.
-
 ---
 
 ## 2. Goals and Limitations
@@ -16,7 +14,6 @@ Threading is used throughout the application to enhance the simulation of an asy
 
 - Simulate Ethernet communication between a host (user interface) and a virtual embedded device.
 - Simulate the embedded device capturing video, compressing it using H.264, and transmitting it back to the host.
-- Recreate an asynchronous environment using threads to simulate real-world, parallel communication.
 
 ### Limitations
 
@@ -42,37 +39,24 @@ Additional helper components include:
 - **Ethernet Frame:** Encapsulates frame construction, header management, and validation.
 - **Protocol Handler:** Parses commands, interprets frame contents, and generates appropriate responses or errors.
 
-> [!IMPORTANT]  
-> INSERT PICTURE
-
 ---
 
 ## 4. Detailed Component Design
-
-### Class Diagram
-
-> [!IMPORTANT]  
-> INSERT PICTURE
 
 ### Ethernet Frame Structure
 
 Each Ethernet frame includes the following structure:
 
-- **Destination Address**
-- **Source Address**
-- **EtherType (Type field)**
-- **Delimiter**
-- **Payload (Data)**
+| Field                          | Size         |
+| ------------------------------ | ------------ |
+| Destination Addr               | 32 bits      |
+| Source Addr                    | 32 bits      |
+| EtherType                      | 16 bits      |
+| Delimiter                      | 16 bits      |
+| Payload Length                 | 16 bits      |
+| Payload                        | ≤ 1024 bytes |
 
 The delimiter is used to identify where the header ends and the payload begins. The protocol relies on correctly placed delimiters to parse frames accurately.
-
-> [!IMPORTANT]  
-> INSERT PICTURE
-
-### Sequence Diagram
-
-> [!IMPORTANT]  
-> INSERT PICTURE
 
 ---
 
@@ -120,6 +104,7 @@ This setup ensures a consistent and portable development experience across envir
 Several potential enhancements were identified during development but left out due to time constraints or scope:
 
 - **CRC Checksum:** Adding CRC-based integrity checks to frame headers would improve error detection and validation.
+- **Wasted Space in Frame Buffer:** To simplify the program each packet took up 1038 bytes, no matter if it was a full packet or not
 - **Larger Video Support:** Buffer sizes could be increased to support streaming of longer or higher-resolution video clips.
 - **Real Addressing:** Replace simulated memory-location-based addressing with actual IP-like addressing for more realistic simulation.
 - **Hardware Integration:** A future iteration could involve deploying the simulation to an actual embedded system and using real Ethernet hardware for communication.
